@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-masters
+      author: anastasiavalkova
+      changes:
+        - createTable:
+            tableName: masters
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_masters
+              - column:
+                  name: full_name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: specialization
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: experience_years
+                  type: int
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: >
+              ALTER TABLE masters ADD CONSTRAINT ck_masters_experience
+              CHECK (experience_years BETWEEN 0 AND 60)
+      rollback:
+        - dropTable:
+            tableName: masters

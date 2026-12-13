@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-clients.yaml
+  - include:
+      file: db/changelog/changes/002-create-masters.yaml
+  - include:
+      file: db/changelog/changes/003-create-appointments.yaml
+  - include:
+      file: db/changelog/changes/004-create-appointment-items.yaml
