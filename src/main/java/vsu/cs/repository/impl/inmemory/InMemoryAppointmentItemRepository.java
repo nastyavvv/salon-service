@@ -1,4 +1,4 @@
-package vsu.cs.repository.impl;
+package vsu.cs.repository.impl.inmemory;
 
 import vsu.cs.domain.AppointmentItem;
 import vsu.cs.repository.AppointmentItemRepository;
@@ -22,7 +22,7 @@ public class InMemoryAppointmentItemRepository extends InMemoryRepository<Appoin
     }
 
     @Override
-    public void deleteByAppointmentId(Long appointmentId) {
-        storage.values().removeIf(item -> Objects.equals(item.getAppointmentId(), appointmentId));
+    public boolean deleteByAppointmentId(Long appointmentId) {
+        return storage.values().removeIf(item -> Objects.equals(item.getAppointmentId(), appointmentId));
     }
 }

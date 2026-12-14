@@ -1,9 +1,9 @@
-package vsu.cs.repository;
+package vsu.cs.repository.impl.inmemory;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import vsu.cs.domain.AppointmentItem;
-import vsu.cs.repository.impl.InMemoryAppointmentItemRepository;
+import vsu.cs.repository.impl.inmemory.InMemoryAppointmentItemRepository;
 
 import java.util.List;
 

@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface AppointmentItemRepository extends Repository<AppointmentItem, Long> {
     List<AppointmentItem> findByAppointmentId(Long appointmentId);
-    void deleteByAppointmentId(Long appointmentId);
+    boolean deleteByAppointmentId(Long appointmentId);
 }
