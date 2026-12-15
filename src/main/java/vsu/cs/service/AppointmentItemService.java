@@ -27,10 +27,7 @@ public class AppointmentItemService {
         Validator.requirePositive(price, "Item price");
         Validator.requirePositive(quantity, "Item quantity");
 
-        AppointmentItem item = itemRepository.save(
-                new AppointmentItem(appointmentId, description, price, quantity));
-        recalculateTotal(appointmentId);
-        return item;
+        return itemRepository.save(new AppointmentItem(appointmentId, description, price, quantity));
     }
 
     public void removeItem(Long itemId) {
@@ -42,7 +39,6 @@ public class AppointmentItemService {
         Validator.requireAppointmentEditable(appointment);
 
         itemRepository.deleteById(itemId);
-        recalculateTotal(appointment.getId());
     }
 
     public List<AppointmentItem> getItems(Long appointmentId) {
@@ -54,14 +50,5 @@ public class AppointmentItemService {
         return appointmentRepository.findById(appointmentId).orElseThrow(
                 () -> new EntityNotFoundException("Appointment not found: " + appointmentId)
         );
-    }
-
-    private void recalculateTotal(Long appointmentId) {
-        Appointment appointment = findAppointment(appointmentId);
-        double total = itemRepository.findByAppointmentId(appointmentId).stream()
-                .mapToDouble(AppointmentItem::getSubtotal)
-                .sum();
-        appointment.setTotalPrice(total);
-        appointmentRepository.save(appointment);
     }
 }
