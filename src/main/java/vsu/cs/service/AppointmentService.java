@@ -3,7 +3,6 @@ package vsu.cs.service;
 import vsu.cs.domain.Appointment;
 import vsu.cs.domain.AppointmentStatus;
 import vsu.cs.exception.EntityNotFoundException;
-import vsu.cs.repository.AppointmentItemRepository;
 import vsu.cs.repository.AppointmentRepository;
 import vsu.cs.repository.ClientRepository;
 import vsu.cs.repository.MasterRepository;
@@ -16,16 +15,13 @@ public class AppointmentService {
     private final AppointmentRepository appointmentRepository;
     private final ClientRepository clientRepository;
     private final MasterRepository masterRepository;
-    private final AppointmentItemRepository itemRepository;
 
     public AppointmentService(AppointmentRepository appointmentRepository,
                               ClientRepository clientRepository,
-                              MasterRepository masterRepository,
-                              AppointmentItemRepository itemRepository) {
+                              MasterRepository masterRepository) {
         this.appointmentRepository = appointmentRepository;
         this.clientRepository = clientRepository;
         this.masterRepository = masterRepository;
-        this.itemRepository = itemRepository;
     }
 
     public Appointment createAppointment(Long clientId, Long masterId) {
@@ -69,11 +65,9 @@ public class AppointmentService {
     }
 
     public void deleteAppointment(Long id) {
-        if (!appointmentRepository.existsById(id)) {
+        if (!appointmentRepository.deleteById(id)) {
             throw new EntityNotFoundException("Appointment not found: " + id);
         }
-        itemRepository.deleteByAppointmentId(id);
-        appointmentRepository.deleteById(id);
     }
 
     public Appointment changeStatus(Long appointmentId, AppointmentStatus newStatus) {

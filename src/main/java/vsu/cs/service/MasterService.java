@@ -1,10 +1,7 @@
 package vsu.cs.service;
 
-import vsu.cs.domain.Appointment;
 import vsu.cs.domain.Master;
 import vsu.cs.exception.EntityNotFoundException;
-import vsu.cs.repository.AppointmentItemRepository;
-import vsu.cs.repository.AppointmentRepository;
 import vsu.cs.repository.MasterRepository;
 import vsu.cs.utils.Validator;
 
@@ -12,15 +9,9 @@ import java.util.List;
 
 public class MasterService {
     private final MasterRepository masterRepository;
-    private final AppointmentRepository appointmentRepository;
-    private final AppointmentItemRepository itemRepository;
 
-    public MasterService(MasterRepository masterRepository,
-                         AppointmentRepository appointmentRepository,
-                         AppointmentItemRepository itemRepository) {
+    public MasterService(MasterRepository masterRepository) {
         this.masterRepository = masterRepository;
-        this.appointmentRepository = appointmentRepository;
-        this.itemRepository = itemRepository;
     }
 
     public Master createMaster(String fullName, String specialization, int experienceYears) {
@@ -58,13 +49,8 @@ public class MasterService {
     }
 
     public void deleteMaster(Long id) {
-        if (!masterRepository.existsById(id)) {
+        if (!masterRepository.deleteById(id)) {
             throw new EntityNotFoundException("Master not found: " + id);
         }
-        for (Appointment appointment : appointmentRepository.findByMasterId(id)) {
-            itemRepository.deleteByAppointmentId(appointment.getId());
-            appointmentRepository.deleteById(appointment.getId());
-        }
-        masterRepository.deleteById(id);
     }
 }
